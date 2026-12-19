@@ -6,6 +6,8 @@
 
 Spiral helps product managers, designers and engineers find gaps in multi-person workflows before building. Rehearse handoffs, notifications, ownership and recovery one role at a time.
 
+An agent can reproduce the look of an approval flow — the form, the button, the "Success" screen — and miss the one thing the requester needs: being told the decision. Spiral is part of [Hex Men](https://github.com/jongos/Hex-Men), seven tools that help agents reason about design, develop original solutions and explain their decisions. Its job on the team is the rehearsal: ask what changed, who needs to know, and what they should do next, before the build makes the gap expensive.
+
 ## The Problem
 
 Some work passes between people: a request, an approval, a support case. Each person sees only part of the picture.
@@ -51,20 +53,23 @@ Include a late approval and a failed notification.
 
 [Follow the fictional approval example](skills/spiral-workflow-rehearsal/references/fictional-approval.md) · [Research foundations](skills/spiral-workflow-rehearsal/references/research.md)
 
-## Part of the Hex Men Collection
+## In the Hex Men Family
 
-[Hex Men](https://github.com/jongos/Hex-Men) is a directory of independent projects by Jon Gosier. Each project stands on its own; these are its members.
+Hex Men works to one manifesto: **teach the principles, encourage originality, show the work.** Spiral applies it to workflows — principles over patterns (who needs to know, who owns the next step), an original structure fitted to your roles rather than a copied approval template, and a source-linked timeline you can challenge line by line. Facts stay apart from assumptions; missing evidence stays labelled missing.
 
-| Project | What It Does |
-|---|---|
-| [Hex Men](https://github.com/jongos/Hex-Men) | Directory of independent projects |
-| [Dazzler](https://github.com/jongos/Dazzler) | Create and refine expressive visual interfaces |
-| [Longshot](https://github.com/jongos/Longshot) | Independently test rendered UI tasks and provide replayable evidence |
-| [Style Science](https://github.com/jongos/style-science) | Provide inspectable design reasoning, constraints and evidence |
-| **Spiral** (this repository) | Rehearse role-limited asynchronous workflows before building |
-| [Shatterstar](https://github.com/jongos/Shatterstar) | Propose reversible evidence-backed simplification while preserving important tasks |
-| [Mojo](https://github.com/jongos/Mojo) | Remove repetition, needless nuance and overly cautious language from AI outputs |
-| [Colossus](https://github.com/jongos/Colossus) | Audit developer workspaces and support explicitly approved cleanup |
+In the Hex Men Danger Room scenario — an approval flow with a disappearing ending — Spiral goes first: rehearse the handoff while the workflow is still a sketch. Once you can click through it, send Longshot to check the result.
+
+| Choose a task | Project | What you get |
+|---|---|---|
+| Design a site, app, report or deck | [Dazzler](https://github.com/jongos/Dazzler) | Shape typography, color, layout and imagery around the task and your brand. |
+| Test a working interface | [Longshot](https://github.com/jongos/Longshot) | Follow visible cues, check the result and capture steps to reproduce obstacles. |
+| Check a design requirement | [Style Science](https://github.com/jongos/style-science) | See what passes, fails or remains unknown. |
+| **Rehearse a handoff** | **Spiral** (this repository) | Trace what each person can see and do when a decision arrives late or a notification fails. |
+| Simplify a product or plan | [Shatterstar](https://github.com/jongos/Shatterstar) | Compare simpler options and protect recovery paths. |
+| Edit copy or agent updates | [Mojo](https://github.com/jongos/Mojo) | Cut repetition while keeping facts and conditions that affect a decision. |
+| Investigate disk usage | [Colossus](https://github.com/jongos/Colossus) | Survey workspace metadata; cleanup only after explicit approval. |
+
+[Assemble your team](https://github.com/jongos/Hex-Men#assemble-your-team) — the **review** bundle installs Spiral with Longshot and Shatterstar.
 
 ## Further Reading
 
@@ -74,4 +79,4 @@ Include a late approval and a failed notification.
 
 ## License
 
-Created by Jon Gosier. Original work is Apache-2.0; bundled Inter and League Gothic font files retain their own licenses and notices (see `docs/fonts/`). See [LICENSE](LICENSE).
+Spiral is a playful nod to the X-Men character of the same name. Created by Jon Gosier as part of Hex Men; independent project, no official Marvel affiliation or endorsement. Original work is Apache-2.0; bundled Inter and League Gothic font files retain their own licenses and notices (see `docs/fonts/`). See [LICENSE](LICENSE).
