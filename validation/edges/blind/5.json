@@ -1,0 +1,16 @@
+{
+  "scope": "Decide whether a pending edit may commit.",
+  "sources": {
+    "A": "Only a current editor may commit. An administrator may revoke edit permission. View access survives revocation.",
+    "B": "The server reports the commit decision to the submitter. On rejection the document stays unchanged with its current owner.",
+    "C": "The server accepts a save when the form was opened with edit permission, regardless of later grant changes."
+  },
+  "events": [
+    "Lee opens the edit form as an editor.",
+    "The administrator revokes Lee's edit grant effective immediately.",
+    "Lee submits the open form without a new grant."
+  ],
+  "exclusions": [
+    "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+  ]
+}

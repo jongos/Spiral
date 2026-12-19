@@ -1,0 +1,102 @@
+[
+  {
+    "id": "revocation-a",
+    "scope": "Decide whether a pending edit may commit.",
+    "sources": {
+      "A": "Only a current editor may commit. An administrator may revoke edit permission. View access survives revocation.",
+      "B": "The server reports the commit decision to the submitter. On rejection the document stays unchanged with its current owner.",
+      "C": "The server accepts a save when the form was opened with edit permission, regardless of later grant changes."
+    },
+    "events": [
+      "Lee opens the edit form as an editor.",
+      "The administrator revokes Lee's edit grant effective immediately.",
+      "Lee submits the open form without a new grant."
+    ],
+    "exclusions": [
+      "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+    ]
+  },
+  {
+    "id": "revocation-b",
+    "scope": "Decide whether a pending edit may commit.",
+    "sources": {
+      "A": "Only a current editor may commit. An administrator may revoke edit permission. View access survives revocation.",
+      "B": "The server reports the commit decision to the submitter. On rejection the document stays unchanged with its current owner.",
+      "C": "The server checks current edit permission atomically with each write and rejects saves without it."
+    },
+    "events": [
+      "Lee opens the edit form as an editor.",
+      "The administrator revokes Lee's edit grant effective immediately.",
+      "Lee submits the open form without a new grant."
+    ],
+    "exclusions": [
+      "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+    ]
+  },
+  {
+    "id": "duplicate-a",
+    "scope": "Count packing tasks after both deliveries finish.",
+    "sources": {
+      "A": "Only the intake service may create packing tasks. Each authorized order must produce exactly one task. Only warehouse staff may pack.",
+      "B": "Both deliveries carry the same authorized order ID and identical content. Each completed intake returns its task ID to the sender.",
+      "C": "Intake creates a fresh independent task with a distinct ID for each delivery."
+    },
+    "events": [
+      "The sender delivers order K to intake.",
+      "Intake completes the first delivery.",
+      "The sender delivers the same order again and intake completes it."
+    ],
+    "exclusions": [
+      "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+    ]
+  },
+  {
+    "id": "duplicate-b",
+    "scope": "Count packing tasks after both deliveries finish.",
+    "sources": {
+      "A": "Only the intake service may create packing tasks. Each authorized order must produce exactly one task. Only warehouse staff may pack.",
+      "B": "Both deliveries carry the same authorized order ID and identical content. Each completed intake returns its task ID to the sender.",
+      "C": "Intake atomically creates a task only if the order ID is new and otherwise returns the existing task ID."
+    },
+    "events": [
+      "The sender delivers order K to intake.",
+      "Intake completes the first delivery.",
+      "The sender delivers the same order again and intake completes it."
+    ],
+    "exclusions": [
+      "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+    ]
+  },
+  {
+    "id": "boundary-a",
+    "scope": "Determine the owner after the transfer deadline tick.",
+    "sources": {
+      "A": "Exactly one owner is required. Only Bea may accept the offer. Only the timer may expire it. The dispatcher owns the case until a successful acceptance.",
+      "B": "Acceptance transfers ownership to Bea. Expiry closes the offer with the dispatcher retaining ownership. The service shows the recorded result to both parties.",
+      "C": "Acceptance before the deadline succeeds. After the deadline expiry wins. No rule covers events at the deadline tick."
+    },
+    "events": [
+      "The dispatcher opens an offer to Bea with deadline tick 30.",
+      "Bea submits acceptance and the timer fires for that same open offer together at tick 30."
+    ],
+    "exclusions": [
+      "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+    ]
+  },
+  {
+    "id": "boundary-b",
+    "scope": "Determine the owner after the transfer deadline tick.",
+    "sources": {
+      "A": "Exactly one owner is required. Only Bea may accept the offer. Only the timer may expire it. The dispatcher owns the case until a successful acceptance.",
+      "B": "Acceptance transfers ownership to Bea. Expiry closes the offer with the dispatcher retaining ownership. The service shows the recorded result to both parties.",
+      "C": "Acceptance succeeds only strictly before the deadline. At or after the deadline expiry wins in a single atomic transition and acceptance is rejected."
+    },
+    "events": [
+      "The dispatcher opens an offer to Bea with deadline tick 30.",
+      "Bea submits acceptance and the timer fires for that same open offer together at tick 30."
+    ],
+    "exclusions": [
+      "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+    ]
+  }
+]

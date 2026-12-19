@@ -15,7 +15,11 @@ SKILL = ROOT / 'skills/spiral-workflow-rehearsal'
 class ValidationChecks(unittest.TestCase):
     def setUp(self):
         self.cases = json.loads((ROOT / 'validation/cases.json').read_text())
+        self.original_ids = {case['id'] for case in self.cases}
         self.rubric = json.loads((ROOT / 'validation/expectations.json').read_text())
+        edges = ROOT / 'validation/edges'
+        self.cases.extend(json.loads((edges / 'cases.json').read_bytes()))
+        self.rubric.update(json.loads((edges / 'expectations.json').read_bytes()))
 
     def test_cases_have_unique_ids_and_usable_sources(self):
         ids = [case['id'] for case in self.cases]
@@ -42,7 +46,7 @@ class ValidationChecks(unittest.TestCase):
                 pair = pairs.setdefault(expected['pair'], {})
                 self.assertNotIn(expected['variant'], pair)
                 pair[expected['variant']] = cases[cid]
-        self.assertEqual(len(pairs), 5)
+        self.assertEqual(len(pairs), 8)
         for name, pair in pairs.items():
             with self.subTest(pair=name):
                 self.assertEqual(set(pair), {'flawed', 'control'})
@@ -57,12 +61,39 @@ class ValidationChecks(unittest.TestCase):
         self.assertEqual(len(negatives), 1)
         self.assertEqual(negatives[0]['classification'], 'no seeded gap')
 
+    def test_edge_archive(self):
+        run = ROOT / 'validation/edges'
+        mapping = json.loads((run / 'mapping.json').read_bytes())
+        cases = {case['id']: case for case in self.cases}
+        self.assertCountEqual(mapping.values(), cases.keys() - self.original_ids)
+        snapshot = run / 'cases-as-reviewed.json'
+        reviewed = {c['id']: c for c in json.loads(snapshot.read_bytes())}
+        self.assertCountEqual(mapping.values(), reviewed)
+        for key, original in mapping.items():
+            packet = json.loads((run / 'blind' / (key + '.json')).read_bytes())
+            self.assertNotIn('id', packet)
+            self.assertEqual(dict(packet, id=original), reviewed[original])
+            if original.startswith('revocation-'):
+                self.assertIn('immediately commits the edit', cases[original]['sources']['B'])
+        for manifest in ['freeze.json', 'responses.json']:
+            hashes = json.loads((run / manifest).read_bytes())
+            if manifest == 'responses.json':
+                self.assertEqual(set(hashes), {f'blind/{k}.md' for k in mapping})
+            else:
+                self.assertEqual(set(hashes), {'cases.json', 'expectations.json',
+                                 'mapping.json', 'blind/skill.txt'} |
+                                 {f'blind/{k}.json' for k in mapping})
+            for name, expected in hashes.items():
+                path = snapshot if name == 'cases.json' else run / name
+                data = path.read_text(encoding='utf-8').encode()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), expected, name)
+
     def test_blinded_archive(self):
         run = ROOT / 'validation/blind-2026-10-24'
         mapping = json.loads((run / 'mapping.json').read_bytes())
         inputs = json.loads((run / 'input/cases.json').read_bytes())
         originals = {case['id']: case for case in self.cases}
-        self.assertCountEqual(mapping.values(), originals.keys())
+        self.assertCountEqual(mapping.values(), self.original_ids)
         self.assertCountEqual([case['id'] for case in inputs], mapping.keys())
         for case in inputs:
             original = mapping[case['id']]

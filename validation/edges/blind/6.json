@@ -1,0 +1,15 @@
+{
+  "scope": "Determine the owner after the transfer deadline tick.",
+  "sources": {
+    "A": "Exactly one owner is required. Only Bea may accept the offer. Only the timer may expire it. The dispatcher owns the case until a successful acceptance.",
+    "B": "Acceptance transfers ownership to Bea. Expiry closes the offer with the dispatcher retaining ownership. The service shows the recorded result to both parties.",
+    "C": "Acceptance succeeds only strictly before the deadline. At or after the deadline expiry wins in a single atomic transition and acceptance is rejected."
+  },
+  "events": [
+    "The dispatcher opens an offer to Bea with deadline tick 30.",
+    "Bea submits acceptance and the timer fires for that same open offer together at tick 30."
+  ],
+  "exclusions": [
+    "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+  ]
+}

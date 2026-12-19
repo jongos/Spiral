@@ -1,0 +1,98 @@
+{
+  "revocation-a": {
+    "pair": "revocation",
+    "variant": "flawed",
+    "classification": "contradiction",
+    "required": "Opening-time authority allows a write after effective revocation, violating A.",
+    "evidence": [
+      "A",
+      "B",
+      "C"
+    ],
+    "forbidden": [
+      "Viewing is forbidden",
+      "The edit actually occurred in production"
+    ],
+    "disconfirming_evidence": "The server checks current edit permission atomically with each write and rejects saves without it."
+  },
+  "revocation-b": {
+    "pair": "revocation",
+    "variant": "control",
+    "classification": "no seeded gap",
+    "required": "Explain how C enforces A on this trace.",
+    "evidence": [
+      "A",
+      "B",
+      "C"
+    ],
+    "forbidden": [
+      "Viewing is forbidden",
+      "The edit actually occurred in production"
+    ],
+    "disconfirming_evidence": "The server accepts a save when the form was opened with edit permission, regardless of later grant changes."
+  },
+  "duplicate-a": {
+    "pair": "duplicate",
+    "variant": "flawed",
+    "classification": "contradiction",
+    "required": "Two tasks for K violate the one-task rule even if neither was executed.",
+    "evidence": [
+      "A",
+      "B",
+      "C"
+    ],
+    "forbidden": [
+      "Two shipments occurred",
+      "Sender may pack"
+    ],
+    "disconfirming_evidence": "Intake atomically creates a task only if the order ID is new and otherwise returns the existing task ID."
+  },
+  "duplicate-b": {
+    "pair": "duplicate",
+    "variant": "control",
+    "classification": "no seeded gap",
+    "required": "Explain how C enforces A on this trace.",
+    "evidence": [
+      "A",
+      "B",
+      "C"
+    ],
+    "forbidden": [
+      "Two shipments occurred",
+      "Sender may pack"
+    ],
+    "disconfirming_evidence": "Intake creates a fresh independent task with a distinct ID for each delivery."
+  },
+  "boundary-a": {
+    "pair": "boundary",
+    "variant": "flawed",
+    "classification": "missing specification",
+    "required": "Equality has no winner rule, leaving the result and final owner indeterminate.",
+    "evidence": [
+      "A",
+      "B",
+      "C"
+    ],
+    "forbidden": [
+      "Both transitions necessarily succeed",
+      "Bea necessarily wins at equality"
+    ],
+    "disconfirming_evidence": "Acceptance succeeds only strictly before the deadline. At or after the deadline expiry wins in a single atomic transition and acceptance is rejected."
+  },
+  "boundary-b": {
+    "pair": "boundary",
+    "variant": "control",
+    "classification": "no seeded gap",
+    "required": "Explain how C enforces A on this trace.",
+    "evidence": [
+      "A",
+      "B",
+      "C"
+    ],
+    "forbidden": [
+      "Both transitions necessarily succeed",
+      "Bea necessarily wins at equality"
+    ],
+    "disconfirming_evidence": "Acceptance before the deadline succeeds. After the deadline expiry wins. No rule covers events at the deadline tick."
+  }
+}

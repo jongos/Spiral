@@ -1,0 +1,16 @@
+{
+  "scope": "Count packing tasks after both deliveries finish.",
+  "sources": {
+    "A": "Only the intake service may create packing tasks. Each authorized order must produce exactly one task. Only warehouse staff may pack.",
+    "B": "Both deliveries carry the same authorized order ID and identical content. Each completed intake returns its task ID to the sender.",
+    "C": "Intake creates a fresh independent task with a distinct ID for each delivery."
+  },
+  "events": [
+    "The sender delivers order K to intake.",
+    "Intake completes the first delivery.",
+    "The sender delivers the same order again and intake completes it."
+  ],
+  "exclusions": [
+    "Only the stated logical transitions are in scope. Exclude transport failures and human behavior."
+  ]
+}

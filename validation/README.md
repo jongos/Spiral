@@ -1,12 +1,22 @@
 # Synthetic validation
 
-All inputs are fictional. `cases.json` contains five flawed/control pairs and
+All inputs are fictional. The suite contains 17 cases across two sets. The original `cases.json` contains five flawed/control pairs and
 one coherent negative control. Source IDs are local to each case. Order is logical
 event order; no real messages or transactions are executed.
 
 `expectations.json` is the separately stored grading rubric. It is deliberately
 not included in evaluation input. Each pair differs in one source rule so that a
 correction can be tested without changing the rest of the scenario.
+
+## Additional paired cases
+
+The [six additional cases](edges/cases.json) cover revoked edit permission,
+duplicate order delivery and acceptance at the exact expiry tick. For each
+pair only source C changes. Keep the [grading rubric](edges/expectations.json)
+and ID mapping away from reviewers. Use the same procedure below with one
+anonymous case per fresh session. Require repairs to preserve permissions
+and explain why any new acknowledgment is necessary. Score these separately
+from detection and classification. See the [six reviews](edges/RESULTS.md).
 
 ## Ownership grading
 

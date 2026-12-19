@@ -8,10 +8,11 @@ Closed issues covering [keyboard evidence](docs/VALIDATION.md) (#1), [installati
 
 [Eleven separate blinded reviews](validation/isolated-b660aea/RESULTS.md) found all five gaps with six clean controls. The [ownership rubric](validation/README.md#ownership-grading) now scores detection separately from classification. Both reviewers detected the vacancy. Neither supplied the expected primary label.
 
+[Six additional blinded reviews](validation/edges/RESULTS.md) detected all three gaps and cleared all three controls. Proposed repairs preserved permissions without extra acknowledgments. Both revocation fixtures now specify that accepting a save immediately commits the edit. The archived reviews predate this clarification.
+
 ## Next evaluation
 
-1. Add paired scenarios for revoked permissions, duplicate delivery and simultaneous acceptance and expiry. Require each proposed repair to preserve permissions and explain why any new acknowledgment is needed.
-2. Publish a complete worked report with a source register, actor ledger, prioritized findings and observable acceptance checks. Revise the core only for reproducible failures.
+1. Publish a complete worked report with a source register, actor ledger, prioritized findings and observable acceptance checks. Revise the core only for reproducible failures.
 
 ## Maintenance improvements
 
