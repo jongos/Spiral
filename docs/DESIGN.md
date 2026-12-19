@@ -2,11 +2,11 @@
 
 ## Direction
 
-Follow the Work. Find the Gaps. The page uses a continuous handoff trace on deep teal to contrast system completion with actor awareness. Body text uses locally bundled Inter; League Gothic supplies compact display typography. Graphics are original SVGs, not character artwork.
+Follow the Work. Find the Gaps. The page uses a field note on warm paper to contrast system completion with actor awareness. Body text uses locally bundled Inter; League Gothic supplies compact display typography. Graphics are original SVGs, not character artwork.
 
 ## Scope
 
-Static HTML and CSS, native links and disclosure controls; no analytics, external font requests, JavaScript dependencies or deployment configuration. Canonical skill instructions remain in their existing source files. Research claims and draft limits remain explicit. Preserve these constraints in future edits.
+Static HTML and CSS, native links, headings and a fictional handoff example; no analytics, external font requests, JavaScript dependencies or deployment configuration. Canonical skill instructions remain in their existing source files. Research claims and draft limits remain explicit. Preserve these constraints in future edits.
 
 ## Preview
 

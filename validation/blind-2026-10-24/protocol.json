@@ -23,6 +23,8 @@
     "../expectations.json": "0c2cbdc37167711b5578ba106b3e16e66cbca42bdd39747b660116d469a35067"
   },
   "archival_note": "After evaluator completed, input/SKILL.md renamed to input/SKILL.txt without changing bytes; this preserves the exact input without treating its intentionally unbundled relative links as installed documentation.",
-  "response_sha256": "9a4cd6473369fcf7385ad2f6add001da9ca2b063e49e4dd20a236bb50678eb2b",
-  "archived_skill_sha256": "e53bcfdd0ca7e1251afbddf5c0615d10f114df24b516a649ecd38356b3b20802"
+  "response_sha256": "34f9ba8f954aa1015d4bc8ef826f05c7307c8629f2778e8123e55947fa4c5c58",
+  "archived_skill_sha256": "e53bcfdd0ca7e1251afbddf5c0615d10f114df24b516a649ecd38356b3b20802",
+  "original_response_sha256": "9a4cd6473369fcf7385ad2f6add001da9ca2b063e49e4dd20a236bb50678eb2b",
+  "publication_note": "Only the two input path prefixes were redacted after grading. Published response hash uses UTF-8 with LF."
 }

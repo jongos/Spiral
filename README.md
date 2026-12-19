@@ -31,6 +31,14 @@ Spiral tracks what each role can see and do. You receive a source-linked event t
 
 ## Rehearse a Workflow
 
+From the checkout root, install into your personal Codex skills directory with Python 3.9+. This command stops if the destination exists.
+
+```sh
+python -c "from pathlib import Path; import shutil; shutil.copytree('skills/spiral-workflow-rehearsal', Path.home()/'.agents/skills/spiral-workflow-rehearsal')"
+```
+
+Try `Use $spiral-workflow-rehearsal to check who owns a support case before a specialist accepts it.`
+
 Install [spiral-workflow-rehearsal](skills/spiral-workflow-rehearsal/SKILL.md) in an agent that supports skills. Bring roles, permissions, workflow rules, mockups or notification templates—whichever exist.
 
 [Installation and updates](INSTALL.md) · [Validation fixtures and results](validation/README.md)
@@ -56,9 +64,11 @@ Include a late approval and a failed notification.
 | **Spiral** (this repository) | Rehearse role-limited asynchronous workflows before building |
 | [Shatterstar](https://github.com/jongos/Shatterstar) | Propose reversible evidence-backed simplification while preserving important tasks |
 | [Mojo](https://github.com/jongos/Mojo) | Remove repetition, needless nuance and overly cautious language from AI outputs |
-| [Colossus](https://github.com/jongos/Colossus) | Inventory selected developer workspaces read-only and surface evidence-backed questions |
+| [Colossus](https://github.com/jongos/Colossus) | Audit developer workspaces and support explicitly approved cleanup |
 
 ## Further Reading
+
+[Roadmap](ROADMAP.md)
 
 [Detailed project reference](REFERENCE.md) · [Landing page](https://jongos.github.io/Spiral/) · [Page preview notes](REFERENCE.md#landing-page-source)
 

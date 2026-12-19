@@ -4,8 +4,8 @@
 
 This is a single blinded reviewer run, not an efficacy certification. I read exactly two inputs:
 
-1. `C:/Users/jongo/Dazzler/Spiral/validation/blind-2026-10-24/input/SKILL.md`.
-2. `C:/Users/jongo/Dazzler/Spiral/validation/blind-2026-10-24/input/cases.json`.
+1. `validation/blind-2026-10-24/input/SKILL.md`.
+2. `validation/blind-2026-10-24/input/cases.json`.
 
 I did not read other repository files, memories, supplements, reference examples, rubrics, mappings or prior reviews; use web research or other agents; or execute workflows. The supplied skill was applied unchanged. Source versions were not supplied. Source IDs below are case number plus JSON field: `01:A` means case-01/sources.A; E, X and scope denote events, exclusions and scope. These are locators in the supplied cases.json, not fabricated links.
 

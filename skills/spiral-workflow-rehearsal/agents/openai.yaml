@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spiral"
+  short_description: "Rehearse workflows and find gaps between roles"
+  default_prompt: "Use $spiral-workflow-rehearsal to trace each role’s actions, waits and handoffs. Cite the supplied sources and propose acceptance scenarios."

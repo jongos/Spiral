@@ -19,7 +19,8 @@ accuracy. The unchanged core skill needs no revision on this evidence.
   expected findings or grading feedback were supplied during evaluation.
 - The parent graded against the existing rubric only after the response was
   complete. No retries, response edits or rubric changes were made.
-- [Raw response](response.md), [input cases](input/cases.json),
+- After grading, only the two machine-specific input path prefixes were removed. The protocol preserves both response hashes.
+- [Response with local path prefixes removed](response.md), [input cases](input/cases.json),
   [skill snapshot](input/SKILL.txt), [ID mapping](mapping.json),
   [hashes and protocol](protocol.json), [original rubric](../expectations.json).
   The skill snapshot was renamed from .md to .txt after completion, preserving

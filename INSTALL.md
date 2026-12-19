@@ -22,7 +22,7 @@ Get-ChildItem -LiteralPath $spiralTarget -Recurse -File
 
 For a repository-scoped installation, set `$spiralParent` to
 `<your-project>/.agents/skills` instead. Use one scope to avoid duplicate copies.
-Confirm that the installed folder contains `SKILL.md` and all three Markdown
+Confirm that the installed folder contains `SKILL.md` and `agents/openai.yaml` plus all three Markdown
 files in `references/`. Select Spiral in your skill selector, then ask it to
 rehearse a small fictional workflow. If discovery has not refreshed, restart
 Codex. Copy verification does not establish agent discovery or skill quality.

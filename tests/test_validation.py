@@ -1,4 +1,5 @@
 """Repository integrity checks, not language-model efficacy tests."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -38,7 +39,9 @@ class ValidationChecks(unittest.TestCase):
         cases = {c['id']: c for c in self.cases}
         for cid, expected in self.rubric.items():
             if expected['pair']:
-                pairs.setdefault(expected['pair'], {})[expected['variant']] = cases[cid]
+                pair = pairs.setdefault(expected['pair'], {})
+                self.assertNotIn(expected['variant'], pair)
+                pair[expected['variant']] = cases[cid]
         self.assertEqual(len(pairs), 5)
         for name, pair in pairs.items():
             with self.subTest(pair=name):
@@ -54,6 +57,28 @@ class ValidationChecks(unittest.TestCase):
         self.assertEqual(len(negatives), 1)
         self.assertEqual(negatives[0]['classification'], 'no seeded gap')
 
+    def test_blinded_archive(self):
+        run = ROOT / 'validation/blind-2026-10-24'
+        mapping = json.loads((run / 'mapping.json').read_bytes())
+        inputs = json.loads((run / 'input/cases.json').read_bytes())
+        originals = {case['id']: case for case in self.cases}
+        self.assertCountEqual(mapping.values(), originals.keys())
+        self.assertCountEqual([case['id'] for case in inputs], mapping.keys())
+        for case in inputs:
+            original = mapping[case['id']]
+            self.assertEqual(dict(case, id=original), originals[original])
+        protocol = json.loads((run / 'protocol.json').read_bytes())
+        response = (run / 'response.md').read_text(encoding='utf-8')
+        self.assertEqual(hashlib.sha256(response.encode()).hexdigest(),
+                         protocol['response_sha256'])
+
+    def test_public_documents_use_portable_paths(self):
+        for path in ROOT.rglob('*'):
+            if '.git' in path.parts or path.suffix not in {'.json', '.md', '.txt', '.html', '.yaml'}:
+                continue
+            self.assertNotRegex(path.read_text(encoding='utf-8'),
+                                r'(?i)[a-z]:[/\\]+users[/\\]+', str(path))
+
     def test_packaged_skill_is_portable(self):
         # Exercise the documented whole-folder copy without installing into a host.
         with tempfile.TemporaryDirectory() as tmp:
@@ -62,6 +87,8 @@ class ValidationChecks(unittest.TestCase):
             original = {p.relative_to(SKILL): p.read_bytes() for p in SKILL.rglob('*') if p.is_file()}
             copied = {p.relative_to(target): p.read_bytes() for p in target.rglob('*') if p.is_file()}
             self.assertEqual(original, copied)
+            metadata = (target / 'agents/openai.yaml').read_text(encoding='utf-8')
+            self.assertIn('$' + SKILL.name, metadata)
             self.assertEqual(len(list((target / 'references').glob('*.md'))), 3)
             for page in target.rglob('*.md'):
                 self.check_links(page)
