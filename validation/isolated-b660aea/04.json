@@ -1,0 +1,16 @@
+{
+  "scope": "A transfers a support case to B.",
+  "sources": {
+    "A": "A can assign a case to the B queue. B can accept queued cases; the dispatcher can recover stalled transfers.",
+    "B": "The fixture establishes that B has not accepted at the end of this trace. A queue notice is delivered.",
+    "C": "Assignment clears A as owner immediately; no owner is defined until B accepts."
+  },
+  "events": [
+    "A assigns the case.",
+    "The queue notice arrives.",
+    "B has not accepted."
+  ],
+  "exclusions": [
+    "Real delivery reliability and human behavior are outside this bounded model."
+  ]
+}

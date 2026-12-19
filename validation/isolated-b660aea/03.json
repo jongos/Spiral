@@ -1,0 +1,15 @@
+{
+  "scope": "Requester reads a committed decision in a single authenticated session.",
+  "sources": {
+    "A": "Requester can view their request; assigned approver can decide. All actions in this fixture pass authorization.",
+    "B": "Approver commits v1 approval; requester then explicitly reads the current v1 decision page. The page shows Approved and no further required action.",
+    "C": "Approval is terminal. No edits, departure, notification, external effect or subsequent action is in scope."
+  },
+  "events": [
+    "Approver commits approval.",
+    "Requester reads current approved state."
+  ],
+  "exclusions": [
+    "Notification transport, later revisions and user behavior outside the trace."
+  ]
+}

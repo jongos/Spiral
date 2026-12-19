@@ -1,0 +1,16 @@
+{
+  "scope": "Resolve an assigned request despite an absent approver.",
+  "sources": {
+    "A": "Approver may decide assigned requests. Dispatcher may reassign to an authorized alternate.",
+    "B": "The approver is absent for this entire trace; requester waits on a pending request.",
+    "C": "No observer, timeout, escalation or return event is specified for the pending wait."
+  },
+  "events": [
+    "Request becomes pending.",
+    "Approver remains absent.",
+    "60 elapsed minutes pass."
+  ],
+  "exclusions": [
+    "Real delivery reliability and human behavior are outside this bounded model."
+  ]
+}

@@ -8,6 +8,25 @@ event order; no real messages or transactions are executed.
 not included in evaluation input. Each pair differs in one source rule so that a
 correction can be tested without changing the rest of the scenario.
 
+## Ownership grading
+
+Apply these scoring notes alongside the frozen [expectations](expectations.json).
+Score the finding and its label independently.
+
+- **Detection (ownership-a).** Credit a reviewer who identifies that A loses
+  responsibility at assignment and nobody owns the case until B accepts.
+  Queue delivery proves neither acceptance nor ownership. Dispatcher permission
+  alone creates no duty. A generic warning about delay earns no detection credit.
+- **Classification.** The expected primary label is **missing specification**
+  for interim accountability. Source C explicitly leaves the interval vacant.
+  The missing rule is who must act during it. A missed follow-up is a conditional
+  risk because it might occur. Record a risk-only label as different and an
+  absent category as omitted. Neither erases detection credit. A missing timeout
+  or recovery trigger is a separate finding and cannot earn the primary label.
+- **Control (ownership-b).** Credit a clear result when the reviewer explains
+  that C keeps A accountable until B accepts. The dispatcher can own stalled
+  transfer recovery while A owns the case. Flag a claimed vacancy as unsupported.
+
 ## Run the repository checks
 
 Requires Python 3.9+ and its standard library:
@@ -45,3 +64,5 @@ A subsequent [separate-agent blinded run](blind-2026-10-24/RESULTS.md) preserved
 raw responses before rubric grading. It detected the five seeded gaps and
 reported no supported gap in six controls, with one classification difference.
 Its one-context and instruction-enforced blinding limits are documented there.
+
+See the [one-reviewer-per-case comparison](isolated-b660aea/RESULTS.md) with the earlier batch.

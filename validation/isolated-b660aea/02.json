@@ -1,0 +1,16 @@
+{
+  "scope": "Publish only the version that was approved.",
+  "sources": {
+    "A": "Author edits; approver approves a specific version; publisher can release only approved versions.",
+    "B": "Approver approves v1. Author makes a substantive v2 edit. Publisher opens v2.",
+    "C": "The release view shows v1 approval separately and marks v2 unapproved; publishing v2 is blocked until its approval."
+  },
+  "events": [
+    "Approver approves v1.",
+    "Author saves v2.",
+    "Publisher attempts to release v2."
+  ],
+  "exclusions": [
+    "Real delivery reliability and human behavior are outside this bounded model."
+  ]
+}

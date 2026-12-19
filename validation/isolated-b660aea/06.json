@@ -1,0 +1,15 @@
+{
+  "scope": "B completes a decision using a private rationale.",
+  "sources": {
+    "A": "A may read a private rationale. B may decide using only a disclosed summary; B cannot read the private rationale.",
+    "B": "The decision requires the summary. A remains the owner until B can act.",
+    "C": "No summary disclosure surface or event is specified."
+  },
+  "events": [
+    "A reads the private rationale.",
+    "B opens the decision screen."
+  ],
+  "exclusions": [
+    "Real delivery reliability and human behavior are outside this bounded model."
+  ]
+}

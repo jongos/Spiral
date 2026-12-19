@@ -1,0 +1,16 @@
+{
+  "scope": "Recover a failed workflow after a physical dispatch.",
+  "sources": {
+    "A": "Dispatch is irreversible in this fixture. A service may flag cancellation; an operator can arrange return or record unrecoverable dispatch.",
+    "B": "Dispatch completes, then receipt recording fails.",
+    "C": "Receipt failure creates a recovery task owned by the operator; dispatch remains recorded as occurred. Operator arranges return or records unrecoverable dispatch, and communicates the outcome to the authorized requester."
+  },
+  "events": [
+    "Physical dispatch completes.",
+    "Receipt recording fails.",
+    "Cancellation is requested."
+  ],
+  "exclusions": [
+    "Real delivery reliability and human behavior are outside this bounded model."
+  ]
+}
