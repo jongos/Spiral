@@ -1,12 +1,20 @@
 # Synthetic validation
 
-All inputs are fictional. The suite contains 17 cases across two sets. The original `cases.json` contains five flawed/control pairs and
-one coherent negative control. Source IDs are local to each case. Order is logical
-event order; no real messages or transactions are executed.
+The 17 fictional cases include eight deliberately flawed workflows and nine controls. Each paired control changes one rule. No live transactions or user studies took place.
 
-`expectations.json` is the separately stored grading rubric. It is deliberately
-not included in evaluation input. Each pair differs in one source rule so that a
-correction can be tested without changing the rest of the scenario.
+| Review | Gaps found | Controls flagged | Classification |
+|---|---|---|---|
+| [Original 11, one reviewer per case](isolated-b660aea/RESULTS.md) | 5 of 5 | 0 of 6 | 4 of 5 matched. Ownership label omitted. |
+| [Six additional cases, one reviewer per case](edges/RESULTS.md) | 3 of 3 | 0 of 3 | All three matched. |
+| [Earlier batch of the same original 11](blind-2026-10-24/RESULTS.md) | 5 of 5 | 0 of 6 | 4 of 5 matched. Ownership labeled conditional risk. |
+
+The earlier batch repeats the same inputs. The [manual walkthrough](REVIEW-2026-10-24.md) was unblinded. The separate agents shared a filesystem and followed instructions to avoid the rubric. These results describe individual responses, with no estimate of production accuracy.
+
+**Version note.** The [reviewed cases](edges/cases-as-reviewed.json) predate the clarification that accepting a save immediately commits it. The revised revocation pair awaits a fresh blinded run.
+
+## Original cases
+
+The [original cases](cases.json) include five pairs and one coherent negative control. Source IDs are local to each case. Keep the [rubric](expectations.json) separate from reviewer inputs.
 
 ## Additional paired cases
 
@@ -66,13 +74,4 @@ defect. Additional valid findings require source evidence, not automatic rejecti
 
 Record model, skill hash, prompt, case ID, response and reviewer identity. Repeat
 in fresh contexts and use an independent reviewer before reporting detection or
-false-positive rates. This initial session authored the fixtures and inspected
-the rubric, so its [manual walkthrough](REVIEW-2026-10-24.md) is an unblinded
-consistency check, not an independent benchmark or an automatic pass for the skill.
-
-A subsequent [separate-agent blinded run](blind-2026-10-24/RESULTS.md) preserved
-raw responses before rubric grading. It detected the five seeded gaps and
-reported no supported gap in six controls, with one classification difference.
-Its one-context and instruction-enforced blinding limits are documented there.
-
-See the [one-reviewer-per-case comparison](isolated-b660aea/RESULTS.md) with the earlier batch.
+false-positive rates.

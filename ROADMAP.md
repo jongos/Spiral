@@ -10,9 +10,14 @@ Closed issues covering [keyboard evidence](docs/VALIDATION.md) (#1), [installati
 
 [Six additional blinded reviews](validation/edges/RESULTS.md) detected all three gaps and cleared all three controls. Proposed repairs preserved permissions without extra acknowledgments. Both revocation fixtures now specify that accepting a save immediately commits the edit. The archived reviews predate this clarification.
 
+## Documentation and worked report
+
+- Phase 1 consolidated [setup](INSTALL.md), [navigation](README.md) and [validation evidence](validation/README.md). The landing page links to the full suite.
+- Phase 2 added a [findings-first equipment approval report](WORKED-EXAMPLE.md) outside the installed skill. Its acceptance checks are proposals.
+
 ## Next evaluation
 
-1. Publish a complete worked report with a source register, actor ledger, prioritized findings and observable acceptance checks. Revise the core only for reproducible failures.
+Compare the current report format with the findings-first format on the same 17 current cases, including the clarified revocation pair. Use separate fresh sessions and blind grading. Record missed gaps, unsupported findings, classification, source coverage, permissions and recovery. Ask readers to locate the main risk and verify it against the ledger. Keep the current format if evidence becomes harder to find or any critical task regresses. Review results before any core change.
 
 ## Maintenance improvements
 

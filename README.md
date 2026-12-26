@@ -2,54 +2,43 @@
 
 # Spiral
 
-**Before the Build. Between the People.**
+Spiral helps product teams find gaps in workflows before building them. It traces what each person can see, do and wait for, then shows where a handoff can fail.
 
-Spiral helps product managers, designers and engineers find gaps in multi-person workflows before building. Rehearse handoffs, notifications, ownership and recovery one role at a time.
+**An approval can be complete while the requester is still waiting.** [See how Spiral traces that gap](WORKED-EXAMPLE.md).
 
-## The Problem
+## Install Spiral
 
-Some work passes between people: a request, an approval, a support case. Each person sees only part of the picture.
-
-A plan can have a gap that nobody notices until the product is built. For example, a manager approves a request, but nothing tells the person who asked.
-
-## What This Does About It
-
-Spiral is a skill: a folder of instructions you add to an AI agent. Before you build, it walks through the process one person at a time. For each person it tracks what they can see, what they can do and what they are waiting for.
-
-You get a timeline linked back to your documents, a list of what each handoff needs (a handoff is when work passes to the next person), and test scenarios. Spiral keeps what your documents say apart from what it had to assume.
-
-**Example.** In the project’s made-up example, the plan never says the person who asked gets told after approval. Spiral flags that gap. It calls it a gap in the documents, not a bug in a real app.
-
-## Put It to Work
-
-- **Approvals:** who knows a decision is complete, and which version was approved?
-- **Support handoffs:** who owns the request while a specialist or next shift takes over?
-- **Collaborative work:** what changed while someone was away, and what needs their attention?
-- **Delayed or out-of-order events:** which state is current, who can resolve a conflict, and how does work resume?
-
-Spiral tracks what each role can see and do. You receive a source-linked event timeline, handoff requirements and acceptance scenarios that distinguish facts from assumptions.
-
-## Rehearse a Workflow
-
-From the checkout root, install into your personal Codex skills directory with Python 3.9+. This command stops if the destination exists.
+From the checkout root, use Python 3.9+ to copy the complete skill into your personal Codex directory. The command stops if the destination exists.
 
 ```sh
 python -c "from pathlib import Path; import shutil; shutil.copytree('skills/spiral-workflow-rehearsal', Path.home()/'.agents/skills/spiral-workflow-rehearsal')"
 ```
 
-Try `Use $spiral-workflow-rehearsal to check who owns a support case before a specialist accepts it.`
+Select Spiral in Codex. For PowerShell, project installs, discovery checks or an existing copy, follow the [installation and update guide](INSTALL.md).
 
-Install [spiral-workflow-rehearsal](skills/spiral-workflow-rehearsal/SKILL.md) in an agent that supports skills. Bring roles, permissions, workflow rules, mockups or notification templates—whichever exist.
+## Rehearse a Workflow
 
-[Installation and updates](INSTALL.md) · [Validation fixtures and results](validation/README.md)
+Paste this fictional case into your agent.
 
 ```text
-Use $spiral-workflow-rehearsal to rehearse this approval workflow.
-Track what requester, approver and admin can see, do and wait for.
-Include a late approval and a failed notification.
+Use $spiral-workflow-rehearsal to review an equipment request.
+The requester can read their own status. An assigned approver gets
+an email and can approve. Approval updates the status. Admins can
+reassign pending requests and inspect delivery failures.
+The requester leaves after submitting. How do they learn the result?
+Trace a missed notice and a late approval after reassignment.
+Give the top finding first, then the evidence and acceptance checks.
 ```
 
-[Follow the fictional approval example](skills/spiral-workflow-rehearsal/references/fictional-approval.md) · [Research foundations](skills/spiral-workflow-rehearsal/references/research.md)
+[Read the worked report](WORKED-EXAMPLE.md) to see the finding, role-by-role timeline and proposed checks. For your own case, bring whatever permissions, rules, screens or messages you have. Spiral marks missing evidence and assumptions.
+
+## Validation and limits
+
+[Explore 17 synthetic cases and their reviews](validation/README.md). Rehearsal can reveal a missing rule. It cannot verify a running application or predict how people will behave.
+
+## Further Reading
+
+[Skill instructions](skills/spiral-workflow-rehearsal/SKILL.md) | [Project reference and research](REFERENCE.md) | [Roadmap](ROADMAP.md) | [Landing page](https://jongos.github.io/Spiral/) | [Preview notes](REFERENCE.md#landing-page-source)
 
 ## Part of the Hex Men Collection
 
@@ -65,12 +54,6 @@ Include a late approval and a failed notification.
 | [Shatterstar](https://github.com/jongos/Shatterstar) | Propose reversible evidence-backed simplification while preserving important tasks |
 | [Mojo](https://github.com/jongos/Mojo) | Remove repetition, needless nuance and overly cautious language from AI outputs |
 | [Colossus](https://github.com/jongos/Colossus) | Audit developer workspaces and support explicitly approved cleanup |
-
-## Further Reading
-
-[Roadmap](ROADMAP.md)
-
-[Detailed project reference](REFERENCE.md) · [Landing page](https://jongos.github.io/Spiral/) · [Page preview notes](REFERENCE.md#landing-page-source)
 
 ## License
 
